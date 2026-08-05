@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Braspress Motorista - Download Oficial</title>
+    
+    <!-- Tailwind CSS para estilização rápida e responsiva -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Ícones Phosphor (para ícones modernos e leves) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* Fundo cinza bem claro */
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        /* Animação suave para o modal de instrução */
+        @keyframes popIn {
+            0% { transform: scale(0.9); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .modal-animate {
+            animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        /* Pulsação no botão de download para chamar atenção */
+        @keyframes pulse-soft {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+        .btn-pulse {
+            animation: pulse-soft 2s infinite;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col relative overflow-x-hidden">
+
+    <!-- ========================================================================= -->
+    <!-- MODAL DE INSTRUÇÃO (Aparece após o clique para orientar o usuário)        -->
+    <!-- ========================================================================= -->
+    <div id="instructionModal" class="hidden fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 bg-slate-900/80 backdrop-blur-sm transition-opacity">
+        <div class="modal-animate bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 text-center border-t-8 border-orange-500">
+            
+            <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="ph ph-arrow-down-tray text-3xl text-orange-600"></i>
+            </div>
+            
+            <h2 class="text-2xl font-bold text-slate-900 mb-2">Download Iniciado!</h2>
+            
+            <div class="bg-blue-50 border border-blue-100 rounded-xl p-4 mb-6">
+                <p class="text-blue-900 text-lg leading-relaxed">
+                    Olha, clica <strong>lá em cima na notificação</strong>, escolha o aplicativo <strong>Braspress Motorista</strong>, clique em cima e instale.
+                </p>
+            </div>
+            
+            <!-- Imagem ilustrativa de notificação de smartphone -->
+            <div class="flex justify-center mb-6 opacity-80">
+                <i class="ph ph-device-mobile-camera text-6xl text-slate-400"></i>
+                <i class="ph ph-arrow-up-right text-3xl text-orange-500 -ml-2 -mt-2 animate-bounce"></i>
+            </div>
+            
+            <button onclick="closeModal()" class="w-full bg-blue-900 hover:bg-blue-800 text-white font-semibold py-3 px-6 rounded-xl transition duration-200">
+                Entendi
+            </button>
+        </div>
+    </div>
+
+    <!-- CABEÇALHO -->
+    <header class="glass-effect sticky top-0 z-40 border-b border-slate-200 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <!-- Imagem da Logo Braspress -->
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgYgRD1A4nQBVHKgVgmtid2Z1nxoJBU1QUFl-9tedbcA&s=10" 
+                     alt="Logo Braspress Motorista" 
+                     class="h-10 w-auto rounded object-contain">
+                <span class="font-bold text-xl tracking-tight text-blue-900 hidden sm:block">
+                    BRASPRESS <span class="text-orange-500">Motorista</span>
+                </span>
+            </div>
+            
+            <div class="flex items-center text-sm font-medium text-slate-500">
+                <i class="ph-fill ph-shield-check text-green-500 text-lg mr-1"></i>
+                Download Seguro Oficial
+            </div>
+        </div>
+    </header>
+
+    <!-- SEÇÃO PRINCIPAL (HERO) -->
+    <main class="flex-grow flex flex-col items-center justify-center pt-12 pb-16 px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="inline-block py-1 px-3 rounded-full bg-blue-100 text-blue-800 text-sm font-semibold mb-4 border border-blue-200">
+                Versão mais recente atualizada
+            </span>
+            <h1 class="text-4xl sm:text-5xl font-extrabold text-blue-900 mb-6 leading-tight">
+                A ferramenta oficial para <br class="hidden sm:block"> 
+                nossa frota parceira.
+            </h1>
+            <p class="text-lg text-slate-600 mb-8 max-w-xl mx-auto">
+                Aceite cargas, gerencie suas rotas e acompanhe seus resultados em tempo real. Instale o aplicativo Braspress Motorista diretamente no seu dispositivo.
+            </p>
+
+            <!-- ========================================================================= -->
+            <!-- BOTÃO DE DOWNLOAD PRINCIPAL                                               -->
+            <!-- ========================================================================= -->
+            <button id="mainDownloadBtn" class="btn-pulse relative inline-flex items-center justify-center gap-3 bg-orange-500 hover:bg-orange-600 text-white text-lg sm:text-xl font-bold py-4 px-10 rounded-2xl shadow-xl hover:shadow-orange-500/40 transition-all duration-300 w-full sm:w-auto overflow-hidden group">
+                <!-- Efeito de brilho no botão -->
+                <div class="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent group-hover:animate-[shimmer_1.5s_infinite]"></div>
+                
+                <i class="ph-bold ph-android-logo text-2xl"></i>
+                Baixar Aplicativo Agora
+            </button>
+            <p class="mt-4 text-sm text-slate-500 flex items-center justify-center gap-1">
+                <i class="ph ph-info text-slate-400"></i> Download direto do arquivo APK (Para Android)
+            </p>
+        </div>
+
+        <!-- SEÇÃO DE SCREENSHOTS E DECORAÇÃO -->
+        <div class="w-full max-w-6xl mx-auto mt-4">
+            <h3 class="text-center text-sm font-bold text-slate-400 uppercase tracking-widest mb-8">Conheça o Aplicativo e Nossa Estrutura</h3>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 lg:gap-6">
+                <!-- Foto do APP -->
+                <div class="bg-white rounded-3xl p-2 shadow-md border border-slate-100 hover:-translate-y-1 transition-transform duration-300">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuUcfjqrxhm9akZTuJRa6_fHuNJswdR3QH60rD0tbvKw&s=10" 
+                         alt="Tela do aplicativo" 
+                         class="w-full h-40 sm:h-56 rounded-2xl object-cover bg-slate-100">
+                </div>
+                
+                <!-- Foto de Decoração 1 -->
+                <div class="bg-white rounded-3xl p-2 shadow-md border border-slate-100 hover:-translate-y-1 transition-transform duration-300">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTeO6xkY9XygxA0kKUVrrBhDritCXocxv6zKmugV-Ahbg&s=10" 
+                         alt="Estrutura Braspress" 
+                         class="w-full h-40 sm:h-56 rounded-2xl object-cover bg-slate-100">
+                </div>
+                
+                <!-- Foto de Decoração 2 -->
+                <div class="bg-white rounded-3xl p-2 shadow-md border border-slate-100 hover:-translate-y-1 transition-transform duration-300">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSCFp44BF-YII5hblS5lJPsK9XVp1SwtQ9sXi84HQwcyA&s=10" 
+                         alt="Frota Braspress" 
+                         class="w-full h-40 sm:h-56 rounded-2xl object-cover bg-slate-100">
+                </div>
+                
+                <!-- Foto de Decoração 3 -->
+                <div class="bg-white rounded-3xl p-2 shadow-md border border-slate-100 hover:-translate-y-1 transition-transform duration-300">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzg83P6CTRJuNqAw7pkURiNmkTKwLOTAbZfBig8CJGJg&s=10" 
+                         alt="Logística Braspress" 
+                         class="w-full h-40 sm:h-56 rounded-2xl object-cover bg-slate-100">
+                </div>
+                
+                <!-- Foto de Decoração 4 -->
+                <div class="bg-white rounded-3xl p-2 shadow-md border border-slate-100 hover:-translate-y-1 transition-transform duration-300">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqxhe8fCKxJv8oG217uj9apCxX4WIvaA6k2wivshaBOw&s=10" 
+                         alt="Caminhões Braspress" 
+                         class="w-full h-40 sm:h-56 rounded-2xl object-cover bg-slate-100">
+                </div>
+                
+                <!-- Foto de Decoração 5 -->
+                <div class="bg-white rounded-3xl p-2 shadow-md border border-slate-100 hover:-translate-y-1 transition-transform duration-300">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_X5C7mSBY3R9sa75uoxVccyUGf_SLbhg2isw3FxqOkA&s=10" 
+                         alt="Operação Braspress" 
+                         class="w-full h-40 sm:h-56 rounded-2xl object-cover bg-slate-100">
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="bg-blue-900 text-white border-t border-blue-800 py-8 mt-auto">
+        <div class="max-w-5xl mx-auto px-4 text-center">
+            <p class="text-blue-200 text-sm font-semibold">
+                &copy; 2026 BRASPRESS Transportes Urgentes. Todos os direitos reservados.
+            </p>
+            <p class="text-blue-400 text-xs mt-2">
+                Para suporte na instalação, entre em contato com a central do motorista.
+            </p>
+        </div>
+    </footer>
+
+    <!-- SCRIPT DE FUNCIONAMENTO (DOWNLOAD E MODAL) -->
+    <script>
+        // ==========================================================================================
+        // ⚠️ ATENÇÃO: EDITE O URL DE DOWNLOAD DIRETO ABAIXO ⚠️
+        // ==========================================================================================
+        const URL_DOWNLOAD_DIRETO = 'https://github.com/gustavosete04-sketch/jamef/raw/main/Motorista_JamefApp.apk'; 
+        // ==========================================================================================
+
+
+        // Elementos da página
+        const downloadBtn = document.getElementById('mainDownloadBtn');
+        const instructionModal = document.getElementById('instructionModal');
+
+        // Função para fechar o modal
+        function closeModal() {
+            instructionModal.classList.add('hidden');
+        }
+
+        // Evento de clique no botão de download
+        downloadBtn.addEventListener('click', function(event) {
+            // Previne qualquer comportamento padrão
+            event.preventDefault();
+
+            // 1. LÓGICA DE DOWNLOAD NA MESMA PÁGINA
+            const linkInvisivel = document.createElement('a');
+            linkInvisivel.href = URL_DOWNLOAD_DIRETO;
+            
+            // O atributo 'download' orienta o navegador a baixar
+            linkInvisivel.setAttribute('download', 'BraspressMotorista.apk'); 
+            
+            // Adiciona ao corpo, clica e remove imediatamente
+            document.body.appendChild(linkInvisivel);
+            linkInvisivel.click();
+            document.body.removeChild(linkInvisivel);
+
+            // 2. MOSTRAR AS INSTRUÇÕES
+            instructionModal.classList.remove('hidden');
+        });
+
+        // Adiciona um estilo especial para animação de brilho no botão
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shimmer {
+                100% { transform: translateX(100%); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
